@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xkite | Document Expiry Reminder System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="authScreen" class="auth-screen">
+    <section class="auth-card">
+      <header class="auth-brand">
+        <img class="xkite-logo auth-logo" src="xkite-logo.png" alt="Xkite — Your License, Made Simple">
+        <p>Document Expiry Reminder System</p>
+      </header>
+      <div class="auth-tabs" aria-label="Account options">
+        <button id="loginTab" class="auth-tab active" type="button">Login</button>
+        <button id="registerTab" class="auth-tab" type="button">Register</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" placeholder="you@example.com" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter your password" required>
+        <button class="button button-primary button-full" type="submit">Login to Xkite</button>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <label for="registerName">Name</label>
+        <input id="registerName" type="text" placeholder="Your name" required>
+        <label for="registerEmail">Email</label>
+        <input id="registerEmail" type="email" placeholder="you@example.com" required>
+        <label for="accountType">Account Type</label>
+        <select id="accountType" required>
+          <option value="Individual">Individual</option>
+          <option value="Shop Owner">Shop Owner</option>
+        </select>
+        <label for="registerPassword">Password</label>
+        <input id="registerPassword" type="password" placeholder="Create a password" required>
+        <button class="button button-primary button-full" type="submit">Create account</button>
+      </form>
+      <div class="auth-divider"><span>or</span></div>
+      <button id="demoLogin" class="button button-outline button-full" type="button">Demo Login</button>
+      <p id="authMessage" class="form-message" role="status"></p>
+      <p class="auth-footnote">Keep your government documents organized and renew on time.</p>
+    </section>
+  </main>
+
+  <div id="appScreen" class="app-screen hidden">
+    <nav class="navbar">
+      <a class="nav-brand" href="#" aria-label="Xkite home"><img class="xkite-logo nav-logo" src="xkite-logo.png" alt="Xkite"></a>
+      <div class="nav-user"><span id="welcomeName">Welcome</span><button id="logoutButton" class="button button-light" type="button">Logout</button></div>
+    </nav>
+    <main class="container">
+      <section class="page-heading">
+        <div><p class="eyebrow">DOCUMENT EXPIRY REMINDER SYSTEM</p><h1>Your document dashboard</h1><p class="muted">Track Tamil Nadu State and Central Government documents in one place.</p></div>
+      </section>
+      <div id="reminderBox" class="reminder-box hidden" role="status"></div>
+      <section class="summary-grid" aria-label="Document summary">
+        <article class="summary-card"><div class="summary-icon blue-icon">▤</div><div><p>Total Documents</p><strong id="totalCount">0</strong></div></article>
+        <article class="summary-card"><div class="summary-icon orange-icon">◷</div><div><p>Expiring Soon</p><strong id="soonCount">0</strong><span>under 30 days</span></div></article>
+        <article class="summary-card"><div class="summary-icon red-icon">!</div><div><p>Expired</p><strong id="expiredCount">0</strong></div></article>
+      </section>
+
+      <section class="panel documents-panel">
+        <div class="panel-heading"><div><h2>Your documents</h2><p class="muted">Filter and review your saved licenses and certificates.</p></div><button id="showAddForm" class="button button-primary" type="button">＋ Add / Upload Document</button></div>
+        <div class="toolbar">
+          <label class="sr-only" for="categoryFilter">Filter documents</label>
+          <select id="categoryFilter"><option value="All">All documents</option><option value="TN">Tamil Nadu State</option><option value="Central">Central Govt</option></select>
+          <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search documents..."></label>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Document Name</th><th>Category</th><th>Document Number</th><th>Expiry Date</th><th>Days Left</th><th>Verification</th><th>Actions</th></tr></thead>
+            <tbody id="documentTableBody"></tbody>
+          </table>
+          <div id="emptyState" class="empty-state hidden"><div class="empty-icon">▤</div><strong>No documents found</strong><p>Add a document to start keeping track of its expiry date.</p><button class="button button-outline" type="button" id="emptyAddButton">Add your first document</button></div>
+        </div>
+      </section>
+
+      <section id="addDocumentPanel" class="panel add-panel hidden">
+        <div class="panel-heading"><div><h2>Add / Upload Document</h2><p class="muted">Enter the details as they appear on your document.</p></div><button id="closeAddForm" class="icon-button" type="button" aria-label="Close form">×</button></div>
+        <form id="documentForm" class="document-form">
+          <div class="field"><label for="documentName">Document type</label><select id="documentName" required><optgroup label="Tamil Nadu State"><option>TN Trade License</option><option>TN Fire NOC</option><option>TN Shop &amp; Establishment Certificate</option><option>TN Driving License / RC</option></optgroup><optgroup label="Central Govt"><option>FSSAI License</option><option>MSME Udyam Certificate</option><option>GST Registration</option><option>PAN Card</option><option>Passport</option><option>PUC Certificate</option></optgroup></select></div>
+          <div class="field"><label for="documentNumber">Document number</label><input id="documentNumber" type="text" placeholder="Enter document number" required></div>
+          <div class="field"><label for="issueDate">Issue date</label><input id="issueDate" type="date" required></div>
+          <div class="field"><label for="expiryDate">Expiry date</label><input id="expiryDate" type="date" required></div>
+          <div class="field field-wide"><label for="documentFile">Upload document <span class="optional">(optional)</span></label><input id="documentFile" type="file" accept=".pdf,.jpg,.jpeg,.png"><small>Accepted formats: PDF, JPG, PNG</small></div>
+          <div class="form-actions field-wide"><button id="cancelAdd" class="button button-light" type="button">Cancel</button><button class="button button-primary" type="submit">Save document</button></div>
+        </form>
+      </section>
+      <footer class="footer">Xkite <span>·</span> Document Expiry Reminder System</footer>
+    </main>
+  </div>
+
+  <div id="verifyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <section class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">DOCUMENT REVIEW</p><h2 id="verifyTitle">Verify document</h2></div><button id="closeVerify" class="icon-button" type="button" aria-label="Close dialog">×</button></div>
+      <div id="verifyDetails" class="verify-details"></div>
+      <p class="checklist-title">Confirm each detail is clear and correct:</p>
+      <label class="check-row"><input id="checkNumber" type="checkbox"><span>Document number is valid</span></label>
+      <label class="check-row"><input id="checkName" type="checkbox"><span>Name matches the account holder</span></label>
+      <label class="check-row"><input id="checkDate" type="checkbox"><span>Expiry date is readable</span></label>
+      <p id="verifyMessage" class="form-message" role="status"></p>
+      <div class="modal-actions"><button id="cancelVerify" class="button button-light" type="button">Cancel</button><button id="confirmVerify" class="button button-primary" type="button">Confirm &amp; Verify</button></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
